@@ -3,56 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eagle Op — Account Verified</title>
+  <title>Process Serve Pro — Account Verification</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #14213D;
-      color: #14213D;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #F5F7FA;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 106, 0, 0.12), transparent 55%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(180deg, #111419 0%, #0B0D10 60%, #07080A 100%);
+      background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
     }
     .card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 36px 28px;
-      max-width: 440px;
       width: 100%;
+      max-width: 460px;
+      background: rgba(19, 23, 29, 0.96);
+      border: 1.5px solid #FF6A00;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
     .brand {
-      color: #FCA311;
-      background: #14213D;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FF8524;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #A8B0BC;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 106, 0, 0.35);
+    }
+    .badge {
       display: inline-block;
       padding: 6px 14px;
-      border-radius: 8px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid #22C55E;
+      color: #22C55E;
+    }
+    .badge.error {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: #EF4444;
+      color: #EF4444;
     }
     h1 {
-      font-size: 22px;
-      margin: 0 0 12px;
-      color: #1B7F4B;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #F5F7FA;
     }
     p {
-      font-size: 16px;
+      font-size: 0.92rem;
       line-height: 1.5;
-      color: #334155;
-      margin: 0;
+      color: #A8B0BC;
+      margin-bottom: 18px;
     }
+    .hint {
+      background: #1A1F27;
+      border: 1px solid rgba(255, 106, 0, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: #F5F7FA;
+    }
+    .hint strong { color: #FF8524; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="brand">EAGLE OP</div>
-    <h1>Account Successfully Registered</h1>
-    <p>Your email has been verified. Please log in in the app.</p>
+    <div class="brand">PROCESS SERVE PRO</div>
+    <div class="subtitle">Field Dispatch &amp; Proof Verification</div>
+    <div id="statusBadge" class="badge">EMAIL VERIFIED</div>
+    <h1 id="statusTitle">Your Account Is Confirmed</h1>
+    <p id="statusBody">
+      Your email verification succeeded. You can now close this browser tab and sign in to Process Serve Pro on Windows or Android.
+    </p>
+    <div class="hint">
+      Open <strong>Process Serve Pro</strong> and tap <strong>Log In Here</strong> using your registered email and password.
+    </div>
   </div>
+
+  <script>
+    (function () {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const queryParams = new URLSearchParams(window.location.search);
+      const err = hashParams.get("error_description") || queryParams.get("error_description") ||
+                  hashParams.get("error") || queryParams.get("error");
+      if (err) {
+        const badge = document.getElementById("statusBadge");
+        badge.textContent = "VERIFICATION ISSUE";
+        badge.classList.add("error");
+        document.getElementById("statusTitle").textContent = "Link Expired or Invalid";
+        document.getElementById("statusBody").textContent =
+          decodeURIComponent(err.replace(/\+/g, " ")) +
+          ". Return to the Sign In screen in Process Serve Pro and click 'Re-send verification link'.";
+      }
+    })();
+  </script>
 </body>
 </html>
